@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cardápio Digital - Restaurante</title>
+    <style>
+        :root {
+            --primary: #dc2626;
+            --secondary: #f59e0b;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: #fef2f2;
+        }
+        
+        .menu-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .restaurant-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .restaurant-header h1 {
+            color: var(--primary);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .restaurant-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+            color: #666;
+        }
+        
+        .category-tabs {
+            display: flex;
+            overflow-x: auto;
+            gap: 10px;
+            margin-bottom: 30px;
+            padding-bottom: 10px;
+        }
+        
+        .category-tab {
+            padding: 10px 25px;
+            background: white;
+            border: 2px solid #e5e7eb;
+            border-radius: 50px;
+            cursor: pointer;
+            white-space: nowrap;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .category-tab.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+        
+        .menu-item {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        
+        .menu-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .item-image {
+            height: 180px;
+            background: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+        }
+        
+        .item-info {
+            padding: 20px;
+        }
+        
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 10px;
+        }
+        
+        .item-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #1f2937;
+        }
+        
+        .item-price {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+        
+        .item-description {
+            color: #6b7280;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+        
+        .item-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        
+        .tag {
+            padding: 4px 12px;
+            background: #f3f4f6;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: #4b5563;
+        }
+        
+        .tag.vegan { background: #d1fae5; color: #065f46; }
+        .tag.spicy { background: #fee2e2; color: #991b1b; }
+        .tag.best { background: #fef3c7; color: #92400e; }
+        
+        .add-to-cart {
+            width: 100%;
+            padding: 12px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: background 0.3s;
+        }
+        
+        .add-to-cart:hover {
+            background: #b91c1c;
+        }
+        
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 350px;
+            height: 100%;
+            background: white;
+            box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+            transition: right 0.3s;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        
+        .cart-sidebar.active {
+            right: 0;
+        }
+        
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f3f4f6;
+        }
+        
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+        
+        .cart-items {
+            margin-bottom: 20px;
+        }
+        
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #f3f4f6;
+        }
+        
+        .cart-item-info h4 {
+            margin-bottom: 5px;
+        }
+        
+        .cart-item-price {
+            color: var(--primary);
+            font-weight: bold;
+        }
+        
+        .cart-item-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .quantity-btn {
+            width: 30px;
+            height: 30px;
+            border: 1px solid #d1d5db;
+            background: white;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+        
+        .cart-total {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid #f3f4f6;
+            font-size: 1.2rem;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .checkout-btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        
+        .cart-button {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--primary);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--secondary);
+            color: white;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        @media (max-width: 768px) {
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .cart-sidebar {
+                width: 100%;
+                right: -100%;
+            }
+            
+            .restaurant-info {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="menu-container">
+        <!-- RESTAURANT HEADER -->
+        <div class="restaurant-header">
+            <h1>🍔 Burguer House</h1>
+            <p>Os melhores hambúrgueres artesanais da cidade</p>
+            
+            <div class="restaurant-info">
+                <div>🕐 Aberto agora: 18h-23h</div>
+                <div>📍 Rua das Flores, 123</div>
+                <div>📞 (11) 9999-8888</div>
+            </div>
+        </div>
+        
+        <!-- CATEGORY TABS -->
+        <div class="category-tabs">
+            <div class="category-tab active" data-category="all">Todos</div>
+            <div class="category-tab" data-category="burgers">Hambúrgueres</div>
+            <div class="category-tab" data-category="sides">Acompanhamentos</div>
+            <div class="category-tab" data-category="drinks">Bebidas</div>
+            <div class="category-tab" data-category="desserts">Sobremesas</div>
+            <div class="category-tab" data-category="combos">Combos</div>
+        </div>
+        
+        <!-- MENU GRID -->
+        <div class="menu-grid" id="menuGrid">
+            <!-- Menu items will be loaded here -->
+        </div>
+    </div>
+    
+    <!-- CART SIDEBAR -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2>🛒 Seu Pedido</h2>
+            <button class="close-cart" onclick="toggleCart()">×</button>
+        </div>
+        
+        <div class="cart-items" id="cartItems">
+            <!-- Cart items will be loaded here -->
+        </div>
+        
+        <div class="cart-total">
+            <span>Total:</span>
+            <span id="cartTotal">R$ 0,00</span>
+        </div>
+        
+        <button class="checkout-btn" onclick="checkout()">
+            Finalizar Pedido via WhatsApp
+        </button>
+    </div>
+    
+    <!-- FLOATING CART BUTTON -->
+    <div class="cart-button" onclick="toggleCart()">
+        🛒
+        <div class="cart-count" id="cartCount">0</div>
+    </div>
+
+    <script>
+        // MENU DATA
+        const menuItems = [
+            {
+                id: 1,
+                name: "Burger Especial",
+                category: "burgers",
+                price: 28.90,
+                description: "Pão brioche, 180g de carne, queijo cheddar, bacon, alface, tomate",
+                tags: ["best", "spicy"],
+                image: ""
+            },
+            {
+                id: 2,
+                name: "Burger Vegano",
+                category: "burgers",
+                price: 25.90,
+                description: "Hambúrguer de grão de bico, alface, tomate, cebola roxa",
+                tags: ["vegan"],
+                image: ""
+            },
+            {
+                id: 3,
+                name: "Batata Frita",
+                category: "sides",
+                price: 15.90,
+                description: "Porção média de batatas fritas crocantes",
+                tags: [],
+                image: ""
+            },
+            {
+                id: 4,
+                name: "Onion Rings",
+                category: "sides",
+                price: 18.90,
+                description: "Anéis de cebola empanados",
+                tags: [],
+                image: ""
+            },
+            {
+                id: 5,
+                name: "Refrigerante",
+                category: "drinks",
+                price: 8.90,
+                description: "Lata 350ml - Coca-Cola, Guaraná, Fanta",
+                tags: [],
+                image: ""
+            },
+            {
+                id: 6,
+                name: "Milkshake",
+                category: "drinks",
+                price: 16.90,
+                description: "Chocolate, morango ou baunilha",
+                tags: ["best"],
+                image: ""
+            },
+            {
+                id: 7,
+                name: "Combo Burger + Batata",
+                category: "combos",
+                price: 38.90,
+                description: "Burger Especial + Batata Frita média + Refrigerante",
+                tags: ["best"],
+                image: ""
+            }
+        ];
+        
+        let cart = [];
+        let currentCategory = 'all';
+        
+        // LOAD MENU ITEMS
+        function loadMenuItems() {
+            const grid = document.getElementById('menuGrid');
+            grid.innerHTML = '';
+            
+            const filteredItems = currentCategory === 'all' 
+                ? menuItems 
+                : menuItems.filter(item => item.category === currentCategory);
+            
+            filteredItems.forEach(item => {
+                const itemElement = document.createElement('div');
+                itemElement.className = 'menu-item';
+                itemElement.innerHTML = `
+                    <div class="item-image">
+                        ${item.image ? `<img src="${item.image}" alt="${item.name}" style="width:100%;height:100%;object-fit:cover;">` : '🍔'}
+                    </div>
+                    <div class="item-info">
+                        <div class="item-header">
+                            <div class="item-name">${item.name}</div>
+                            <div class="item-price">R$ ${item.price.toFixed(2).replace('.', ',')}</div>
+                        </div>
+                        <div class="item-description">${item.description}</div>
+                        <div class="item-tags">
+                            ${item.tags.map(tag => `<span class="tag ${tag}">${getTagText(tag)}</span>`).join('')}
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart(${item.id})">
+                            <span>+</span> Adicionar
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(itemElement);
+            });
+        }
+        
+        // CATEGORY FILTERS
+        document.querySelectorAll('.category-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.category-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                
+                currentCategory = this.getAttribute('data-category');
+                loadMenuItems();
+            });
+        });
+        
+        // CART FUNCTIONS
+        function addToCart(itemId) {
+            const item = menuItems.find(i => i.id === itemId);
+            const existingItem = cart.find(i => i.id === itemId);
+            
+            if(existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({
+                    ...item,
+                    quantity: 1
+                });
+            }
+            
+            updateCart();
+            showNotification(`${item.name} adicionado ao carrinho!`);
+        }
+        
+        function updateCart() {
+            // Update cart count
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cartCount').textContent = totalItems;
+            
+            // Update cart items
+            const cartItemsContainer = document.getElementById('cartItems');
+            cartItemsContainer.innerHTML = '';
+            
+            let totalPrice = 0;
+            
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                totalPrice += itemTotal;
+                
+                const itemElement = document.createElement('div');
+                itemElement.className = 'cart-item';
+                itemElement.innerHTML = `
+                    <div class="cart-item-info">
+                        <h4>${item.name}</h4>
+                        <div class="cart-item-price">R$ ${itemTotal.toFixed(2).replace('.', ',')}</div>
+                    </div>
+                    <div class="cart-item-actions">
+                        <button class="quantity-btn" onclick="updateQuantity(${item.id}, -1)">-</button>
+                        <span>${item.quantity}</span>
+                        <button class="quantity-btn" onclick="updateQuantity(${item.id}, 1)">+</button>
+                    </div>
+                `;
+                cartItemsContainer.appendChild(itemElement);
+            });
+            
+            // Update total
+            document.getElementById('cartTotal').textContent = `R$ ${totalPrice.toFixed(2).replace('.', ',')}`;
+        }
+        
+        function updateQuantity(itemId, change) {
+            const item = cart.find(i => i.id === itemId);
+            
+            if(item) {
+                item.quantity += change;
+                
+                if(item.quantity <= 0) {
+                    cart = cart.filter(i => i.id !== itemId);
+                }
+                
+                updateCart();
+            }
+        }
+        
+        function toggleCart() {
+            document.getElementById('cartSidebar').classList.toggle('active');
+        }
+        
+        function checkout() {
+            if(cart.length === 0) {
+                alert('Adicione itens ao carrinho primeiro!');
+                return;
+            }
+            
+            let message = "Olá! Gostaria de fazer um pedido:\n\n";
+            
+            cart.forEach(item => {
+                message += `${item.quantity}x ${item.name} - R$ ${(item.price * item.quantity).toFixed(2)}\n`;
+            });
+            
+            message += `\nTotal: R$ ${cart.reduce((sum, item) => sum + (item.price * item.quantity), 0).toFixed(2)}`;
+            message += `\n\nNome: \nEndereço: \nForma de pagamento: `;
+            
+            const phone = "5511999999999"; // Replace with actual phone
+            const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+            
+            window.open(url, '_blank');
+        }
+        
+        // HELPER FUNCTIONS
+        function getTagText(tag) {
+            const tagMap = {
+                'vegan': '🌱 Vegano',
+                'spicy': '🌶️ Picante',
+                'best': '⭐ Mais pedido'
+            };
+            return tagMap[tag] || tag;
+        }
+        
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.textContent = message;
+            notification.style.cssText = `
+                position: fixed;
+                bottom: 20px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: var(--primary);
+                color: white;
+                padding: 15px 25px;
+                border-radius: 10px;
+                z-index: 1000;
+                animation: slideUp 0.3s;
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+        
+        // INITIAL LOAD
+        loadMenuItems();
+        
+        // Close cart when clicking outside (on mobile)
+        document.addEventListener('click', function(event) {
+            const cartSidebar = document.getElementById('cartSidebar');
+            const cartButton = document.querySelector('.cart-button');
+            
+            if(cartSidebar.classList.contains('active') && 
+               !cartSidebar.contains(event.target) && 
+               !cartButton.contains(event.target)) {
+                cartSidebar.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>

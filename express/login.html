@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Área do Cliente - SiteExpress</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ESTILOS ESPECÍFICOS DO LOGIN */
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .auth-box {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+            width: 100%;
+            max-width: 450px;
+        }
+        
+        .auth-tabs {
+            display: flex;
+            background: #f9fafb;
+        }
+        
+        .auth-tab {
+            flex: 1;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+        
+        .auth-tab.active {
+            background: white;
+            border-bottom-color: #2563eb;
+            color: #2563eb;
+        }
+        
+        .auth-content {
+            padding: 40px;
+        }
+        
+        .auth-form {
+            display: none;
+        }
+        
+        .auth-form.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        
+        .auth-divider {
+            text-align: center;
+            margin: 25px 0;
+            position: relative;
+        }
+        
+        .auth-divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: #e5e7eb;
+        }
+        
+        .auth-divider span {
+            background: white;
+            padding: 0 15px;
+            color: #6b7280;
+        }
+        
+        .forgot-link {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            color: #2563eb;
+            text-decoration: none;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .dashboard-container {
+            display: none;
+            min-height: 100vh;
+        }
+        
+        .sidebar {
+            background: #1e293b;
+            color: white;
+            padding: 30px 0;
+            min-height: calc(100vh - 80px);
+        }
+        
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 25px;
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .sidebar-link:hover {
+            background: rgba(255,255,255,0.1);
+            color: white;
+        }
+        
+        .main-content {
+            padding: 30px;
+            background: #f9fafb;
+        }
+        
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #2563eb;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- TELA DE LOGIN -->
+    <div id="authScreen" class="auth-container">
+        <div class="auth-box">
+            <div class="auth-tabs">
+                <div class="auth-tab active" onclick="showAuthForm('login')">Entrar</div>
+                <div class="auth-tab" onclick="showAuthForm('register')">Criar Conta</div>
+                <div class="auth-tab" onclick="showAuthForm('forgot')">Recuperar Senha</div>
+            </div>
+            
+            <div class="auth-content">
+                <!-- LOGIN FORM -->
+                <form id="loginForm" class="auth-form active">
+                    <h2 style="text-align: center; margin-bottom: 30px;">
+                        Bem-vindo de volta!
+                    </h2>
+                    
+                    <div class="form-group">
+                        <label class="form-label">E-mail</label>
+                        <input type="email" class="form-control" id="loginEmail" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Senha</label>
+                        <input type="password" class="form-control" id="loginPassword" required>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <i class="fas fa-sign-in-alt"></i> Entrar
+                    </button>
+                    
+                    <div class="auth-divider">
+                        <span>ou continue com</span>
+                    </div>
+                    
+                    <button type="button" class="btn btn-outline btn-block" onclick="loginWithGoogle()">
+                        <i class="fab fa-google"></i> Google
+                    </button>
+                    
+                    <a href="#" class="forgot-link" onclick="showAuthForm('forgot')">
+                        Esqueceu sua senha?
+                    </a>
+                </form>
+                
+                <!-- REGISTER FORM -->
+                <form id="registerForm" class="auth-form">
+                    <h2 style="text-align: center; margin-bottom: 30px;">
+                        Crie sua conta
+                    </h2>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Nome Completo</label>
+                        <input type="text" class="form-control" id="registerName" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">E-mail</label>
+                        <input type="email" class="form-control" id="registerEmail" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Senha</label>
+                        <input type="password" class="form-control" id="registerPassword" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Confirmar Senha</label>
+                        <input type="password" class="form-control" id="registerConfirm" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Telefone</label>
+                        <input type="tel" class="form-control" id="registerPhone" placeholder="(11) 99999-9999">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label style="display: flex; align-items: start; gap: 10px; cursor: pointer;">
+                            <input type="checkbox" id="registerTerms" required>
+                            <span style="font-size: 0.9rem;">
+                                Concordo com os <a href="#" style="color: #2563eb;">Termos</a> e 
+                                <a href="#" style="color: #2563eb;">Política de Privacidade</a>
+                            </span>
+                        </label>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <i class="fas fa-user-plus"></i> Criar Conta
+                    </button>
+                </form>
+                
+                <!-- FORGOT PASSWORD FORM -->
+                <form id="forgotForm" class="auth-form">
+                    <h2 style="text-align: center; margin-bottom: 30px;">
+                        Recuperar Senha
+                    </h2>
+                    
+                    <p style="text-align: center; color: #6b7280; margin-bottom: 30px;">
+                        Digite seu e-mail para receber instruções.
+                    </p>
+                    
+                    <div class="form-group">
+                        <label class="form-label">E-mail</label>
+                        <input type="email" class="form-control" id="forgotEmail" required>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <i class="fas fa-paper-plane"></i> Enviar Instruções
+                    </button>
+                    
+                    <div style="text-align: center; margin-top: 20px;">
+                        <a href="#" style="color: #2563eb;" onclick="showAuthForm('login')">
+                            ← Voltar para o login
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- DASHBOARD (inicialmente escondido) -->
+    <div id="dashboardScreen" class="dashboard-container" style="display: none;">
+        <header>
+            <div class="container">
+                <div class="nav-container">
+                    <a href="index.html" class="logo">
+                        <i class="fas fa-rocket"></i>
+                        Site<span>Express</span>
+                    </a>
+                    
+                    <div style="display: flex; align-items: center; gap: 20px;">
+                        <div class="user-avatar" id="userAvatar">JD</div>
+                        <button class="btn btn-outline" onclick="logout()">
+                            <i class="fas fa-sign-out-alt"></i> Sair
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+        
+        <div class="container" style="display: flex; min-height: calc(100vh - 90px);">
+            <!-- SIDEBAR -->
+            <div class="sidebar" style="width: 250px;">
+                <div style="padding: 30px 25px; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                    <div class="user-avatar" style="width: 70px; height: 70px; font-size: 1.5rem; margin-bottom: 15px;">JD</div>
+                    <div style="font-weight: 600;" id="userName">João Silva</div>
+                    <div style="font-size: 0.9rem; color: rgba(255,255,255,0.7);" id="userEmail">joao@exemplo.com</div>
+                </div>
+                
+                <nav style="padding: 20px 0;">
+                    <a href="#" class="sidebar-link" onclick="showDashboardPage('projects')">
+                        <i class="fas fa-folder"></i> Meus Projetos
+                    </a>
+                    <a href="#" class="sidebar-link" onclick="showDashboardPage('messages')">
+                        <i class="fas fa-envelope"></i> Mensagens
+                    </a>
+                    <a href="#" class="sidebar-link" onclick="showDashboardPage('payments')">
+                        <i class="fas fa-credit-card"></i> Pagamentos
+                    </a>
+                    <a href="#" class="sidebar-link" onclick="showDashboardPage('profile')">
+                        <i class="fas fa-user"></i> Meu Perfil
+                    </a>
+                    <a href="index.html" class="sidebar-link">
+                        <i class="fas fa-home"></i> Voltar ao Site
+                    </a>
+                </nav>
+            </div>
+            
+            <!-- MAIN CONTENT -->
+            <div class="main-content" style="flex: 1;">
+                <!-- DASHBOARD HOME -->
+                <div id="dashboardHome" class="dashboard-page active">
+                    <h1>Bem-vindo, <span id="welcomeName">João</span>!</h1>
+                    <p>Aqui você gerencia seus projetos de site.</p>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 30px;">
+                        <div class="card">
+                            <h3><i class="fas fa-folder"></i> Projetos Ativos</h3>
+                            <div style="font-size: 2.5rem; font-weight: bold; color: #2563eb;">3</div>
+                        </div>
+                        
+                        <div class="card">
+                            <h3><i class="fas fa-envelope"></i> Mensagens</h3>
+                            <div style="font-size: 2.5rem; font-weight: bold; color: #10b981;">2</div>
+                        </div>
+                        
+                        <div class="card">
+                            <h3><i class="fas fa-dollar-sign"></i> Próximo Pagamento</h3>
+                            <div style="font-size: 2.5rem; font-weight: bold; color: #f59e0b;">R$ 997</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- PROJECTS PAGE -->
+                <div id="projectsPage" class="dashboard-page">
+                    <h1>Meus Projetos</h1>
+                    <div id="projectsList">
+                        <!-- Projetos serão carregados aqui -->
+                    </div>
+                </div>
+                
+                <!-- MESSAGES PAGE -->
+                <div id="messagesPage" class="dashboard-page">
+                    <h1>Mensagens</h1>
+                    <div id="messagesList">
+                        <!-- Mensagens serão carregadas aqui -->
+                    </div>
+                </div>
+                
+                <!-- PAYMENTS PAGE -->
+                <div id="paymentsPage" class="dashboard-page">
+                    <h1>Pagamentos</h1>
+                    <div id="paymentsList">
+                        <!-- Pagamentos serão carregados aqui -->
+                    </div>
+                </div>
+                
+                <!-- PROFILE PAGE -->
+                <div id="profilePage" class="dashboard-page">
+                    <h1>Meu Perfil</h1>
+                    <form id="profileForm" class="card" style="max-width: 500px;">
+                        <div class="form-group">
+                            <label class="form-label">Nome Completo</label>
+                            <input type="text" class="form-control" id="profileName" value="João Silva">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">E-mail</label>
+                            <input type="email" class="form-control" id="profileEmail" value="joao@exemplo.com">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Telefone</label>
+                            <input type="tel" class="form-control" id="profilePhone" value="(11) 99999-9999">
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Salvar Alterações
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        // SISTEMA DE LOGIN
+        
+        // Banco de dados simulado
+        let usersDB = JSON.parse(localStorage.getItem('siteexpress_users')) || [
+            {
+                id: 1,
+                name: "João Silva",
+                email: "joao@exemplo.com",
+                password: "12345678",
+                phone: "(11) 99999-9999",
+                avatar: "JS",
+                projects: []
+            }
+        ];
+        
+        let currentUser = null;
+        
+        // Mostrar formulário de autenticação
+        function showAuthForm(formType) {
+            // Atualizar tabs
+            document.querySelectorAll('.auth-tab').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.auth-form').forEach(form => form.classList.remove('active'));
+            
+            // Ativar tab e form corretos
+            const tabIndex = formType === 'login' ? 0 : formType === 'register' ? 1 : 2;
+            document.querySelectorAll('.auth-tab')[tabIndex].classList.add('active');
+            document.getElementById(formType + 'Form').classList.add('active');
+        }
+        
+        // Login
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            const user = usersDB.find(u => u.email === email && u.password === password);
+            
+            if(user) {
+                currentUser = user;
+                localStorage.setItem('siteexpress_currentUser', JSON.stringify(user));
+                showDashboard();
+                showAlert('Login realizado com sucesso!', 'success');
+            } else {
+                showAlert('E-mail ou senha incorretos', 'error');
+            }
+        });
+        
+        // Registro
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('registerName').value;
+            const email = document.getElementById('registerEmail').value;
+            const password = document.getElementById('registerPassword').value;
+            const confirm = document.getElementById('registerConfirm').value;
+            const phone = document.getElementById('registerPhone').value;
+            const terms = document.getElementById('registerTerms').checked;
+            
+            // Validações
+            if(!name || !email || !password || !confirm) {
+                showAlert('Preencha todos os campos', 'error');
+                return;
+            }
+            
+            if(password.length < 8) {
+                showAlert('A senha deve ter pelo menos 8 caracteres', 'error');
+                return;
+            }
+            
+            if(password !== confirm) {
+                showAlert('As senhas não coincidem', 'error');
+                return;
+            }
+            
+            if(!terms) {
+                showAlert('Aceite os termos de uso', 'error');
+                return;
+            }
+            
+            // Verificar se e-mail já existe
+            if(usersDB.find(u => u.email === email)) {
+                showAlert('Este e-mail já está cadastrado', 'error');
+                return;
+            }
+            
+            // Criar novo usuário
+            const newUser = {
+                id: Date.now(),
+                name: name,
+                email: email,
+                password: password,
+                phone: phone,
+                avatar: getInitials(name),
+                createdAt: new Date().toISOString(),
+                projects: []
+            };
+            
+            usersDB.push(newUser);
+            localStorage.setItem('siteexpress_users', JSON.stringify(usersDB));
+            
+            // Login automático
+            currentUser = newUser;
+            localStorage.setItem('siteexpress_currentUser', JSON.stringify(newUser));
+            
+            showDashboard();
+            showAlert('Conta criada com sucesso!', 'success');
+        });
+        
+        // Recuperação de senha
+        document.getElementById('forgotForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('forgotEmail').value;
+            const user = usersDB.find(u => u.email === email);
+            
+            if(user) {
+                showAlert('Instruções enviadas para seu e-mail', 'success');
+                showAuthForm('login');
+            } else {
+                showAlert('E-mail não encontrado', 'error');
+            }
+        });
+        
+        // Login com Google (simulado)
+        function loginWithGoogle() {
+            showAlert('Redirecionando para o Google...', 'info');
+            
+            // Simulação
+            setTimeout(() => {
+                const mockUser = {
+                    id: Date.now(),
+                    name: "Usuário Google",
+                    email: "google@exemplo.com",
+                    avatar: "GG",
+                    projects: []
+                };
+                
+                currentUser = mockUser;
+                localStorage.setItem('siteexpress_currentUser', JSON.stringify(mockUser));
+                
+                showDashboard();
+                showAlert('Login com Google realizado!', 'success');
+            }, 1000);
+        }
+        
+        // Mostrar dashboard
+        function showDashboard() {
+            document.getElementById('authScreen').style.display = 'none';
+            document.getElementById('dashboardScreen').style.display = 'block';
+            
+            updateUserInfo();
+            showDashboardPage('home');
+        }
+        
+        // Atualizar informações do usuário
+        function updateUserInfo() {
+            if(!currentUser) return;
+            
+            document.getElementById('userAvatar').textContent = currentUser.avatar;
+            document.getElementById('userName').textContent = currentUser.name;
+            document.getElementById('userEmail').textContent = currentUser.email;
+            document.getElementById('welcomeName').textContent = currentUser.name.split(' ')[0];
+            document.getElementById('profileName').value = currentUser.name;
+            document.getElementById('profileEmail').value = currentUser.email;
+            document.getElementById('profilePhone').value = currentUser.phone || '';
+        }
+        
+        // Navegação no dashboard
+        function showDashboardPage(page) {
+            // Esconder todas as páginas
+            document.querySelectorAll('.dashboard-page').forEach(p => {
+                p.classList.remove('active');
+            });
+            
+            // Mostrar página solicitada
+            document.getElementById(page === 'home' ? 'dashboardHome' : page + 'Page').classList.add('active');
+            
+            // Carregar dados da página
+            if(page === 'projects') loadProjects();
+            if(page === 'messages') loadMessages();
+            if(page === 'payments') loadPayments();
+        }
+        
+        // Carregar projetos
+        function loadProjects() {
+            const container = document.getElementById('projectsList');
+            container.innerHTML = `
+                <div class="card" style="margin-bottom: 20px;">
+                    <h3>Site Restaurante Sabor Caseiro</h3>
+                    <p>Status: Em desenvolvimento</p>
+                    <div class="progress-bar" style="height: 8px; background: #e5e7eb; border-radius: 4px; margin: 10px 0;">
+                        <div style="width: 65%; height: 100%; background: #2563eb; border-radius: 4px;"></div>
+                    </div>
+                    <p>65% concluído</p>
+                </div>
+                
+                <div class="card" style="margin-bottom: 20px;">
+                    <h3>Loja Online de Roupas</h3>
+                    <p>Status: Em revisão</p>
+                    <div class="progress-bar" style="height: 8px; background: #e5e7eb; border-radius: 4px; margin: 10px 0;">
+                        <div style="width: 90%; height: 100%; background: #f59e0b; border-radius: 4px;"></div>
+                    </div>
+                    <p>90% concluído</p>
+                </div>
+            `;
+        }
+        
+        // Carregar mensagens
+        function loadMessages() {
+            const container = document.getElementById('messagesList');
+            container.innerHTML = `
+                <div class="card">
+                    <h3><i class="fas fa-envelope"></i> Suporte Técnico</h3>
+                    <p>Seu projeto foi atualizado. Por favor, revise...</p>
+                    <small>Hoje, 14:30</small>
+                </div>
+            `;
+        }
+        
+        // Carregar pagamentos
+        function loadPayments() {
+            const container = document.getElementById('paymentsList');
+            container.innerHTML = `
+                <div class="card">
+                    <h3><i class="fas fa-file-invoice"></i> Fatura #2023-001</h3>
+                    <p>Valor: R$ 997,00</p>
+                    <p>Status: <span style="color: #f59e0b;">Pendente</span></p>
+                    <button class="btn btn-primary">Pagar Agora</button>
+                </div>
+            `;
+        }
+        
+        // Logout
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('siteexpress_currentUser');
+            
+            document.getElementById('dashboardScreen').style.display = 'none';
+            document.getElementById('authScreen').style.display = 'flex';
+            
+            showAlert('Você saiu da sua conta', 'info');
+        }
+        
+        // Atualizar perfil
+        document.getElementById('profileForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            if(!currentUser) return;
+            
+            currentUser.name = document.getElementById('profileName').value;
+            currentUser.email = document.getElementById('profileEmail').value;
+            currentUser.phone = document.getElementById('profilePhone').value;
+            currentUser.avatar = getInitials(currentUser.name);
+            
+            // Atualizar no banco de dados
+            const userIndex = usersDB.findIndex(u => u.id === currentUser.id);
+            if(userIndex !== -1) {
+                usersDB[userIndex] = currentUser;
+                localStorage.setItem('siteexpress_users', JSON.stringify(usersDB));
+            }
+            
+            localStorage.setItem('siteexpress_currentUser', JSON.stringify(currentUser));
+            
+            updateUserInfo();
+            showAlert('Perfil atualizado com sucesso!', 'success');
+        });
+        
+        // Função auxiliar para iniciais
+        function getInitials(name) {
+            return name.split(' ').map(word => word[0]).join('').toUpperCase().substr(0, 2);
+        }
+        
+        // Verificar se já está logado
+        window.addEventListener('load', function() {
+            const savedUser = localStorage.getItem('siteexpress_currentUser');
+            if(savedUser) {
+                currentUser = JSON.parse(savedUser);
+                showDashboard();
+            }
+        });
+        
+        // Exportar funções
+        window.showAuthForm = showAuthForm;
+        window.loginWithGoogle = loginWithGoogle;
+        window.showDashboardPage = showDashboardPage;
+        window.logout = logout;
+    </script>
+</body>
+</html>

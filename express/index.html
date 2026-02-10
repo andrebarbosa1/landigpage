@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seu Negócio - Solução Completa</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ESTILOS GERAIS */
+        :root {
+            --primary: #2563eb;
+            --secondary: #7c3aed;
+            --accent: #f59e0b;
+            --dark: #1f2937;
+            --light: #f9fafb;
+            --gray: #6b7280;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--light);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* HEADER E NAVEGAÇÃO */
+        header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: var(--accent);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* HERO SECTION */
+        .hero {
+            padding: 150px 0 100px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        
+        /* BUSINESS TYPE SELECTOR */
+        .business-selector {
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 2.2rem;
+            color: var(--dark);
+        }
+        
+        .business-types {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        
+        .business-card {
+            background: white;
+            border-radius: 15px;
+            padding: 40px 30px;
+            width: 300px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+        
+        .business-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .business-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+        
+        .business-card h3 {
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+        
+        /* FEATURES */
+        .features {
+            padding: 80px 0;
+            background: #f8fafc;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+        
+        .feature {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .feature i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        /* TEMPLATE PREVIEW */
+        .templates {
+            padding: 80px 0;
+        }
+        
+        .template-preview {
+            display: flex;
+            overflow-x: auto;
+            gap: 30px;
+            padding: 20px 0;
+            scrollbar-width: thin;
+        }
+        
+        .template {
+            min-width: 300px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .template-img {
+            height: 200px;
+            background: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray);
+        }
+        
+        .template-info {
+            padding: 20px;
+            background: white;
+        }
+        
+        /* CONTACT */
+        .contact {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--dark) 0%, #374151 100%);
+            color: white;
+        }
+        
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.1);
+            padding: 40px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.9);
+        }
+        
+        .form-group select {
+            cursor: pointer;
+        }
+        
+        /* FOOTER */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-logo {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.7);
+        }
+        
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: white;
+                padding: 20px;
+                box-shadow: 0 10px 10px rgba(0,0,0,0.1);
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .nav-links li {
+                margin: 10px 0;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .business-types {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo">Local<span>Site</span></a>
+            
+            <ul class="nav-links">
+                <li><a href="#home">Início</a></li>
+                <li><a href="#business">Negócios</a></li>
+                <li><a href="#features">Funcionalidades</a></li>
+                <li><a href="#templates">Modelos</a></li>
+                <li><a href="#contact">Contato</a></li>
+            </ul>
+            
+            <div class="mobile-menu" id="mobileMenu">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Site Profissional para seu Negócio Local</h1>
+            <p>Tenha um site moderno, responsivo e otimizado para o seu restaurante, academia ou loja. Tudo por um preço acessível e com suporte especializado.</p>
+            <a href="#contact" class="cta-button">Quero meu site agora!</a>
+        </div>
+    </section>
+
+    <!-- BUSINESS TYPE SELECTOR -->
+    <section class="business-selector" id="business">
+        <div class="container">
+            <h2 class="section-title">Escolha seu tipo de negócio</h2>
+            <div class="business-types">
+                <div class="business-card" data-business="restaurant">
+                    <div class="business-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3>Restaurante</h3>
+                    <p>Cardápio online, reservas, delivery integrado e avaliações.</p>
+                </div>
+                
+                <div class="business-card" data-business="gym">
+                    <div class="business-icon">
+                        <i class="fas fa-dumbbell"></i>
+                    </div>
+                    <h3>Academia</h3>
+                    <p>Planos de assinatura, agendamento de aulas, perfil de instrutores.</p>
+                </div>
+                
+                <div class="business-card" data-business="store">
+                    <div class="business-icon">
+                        <i class="fas fa-store"></i>
+                    </div>
+                    <h3>Loja Local</h3>
+                    <p>Catálogo de produtos, pedidos online, localização e horários.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="features" id="features">
+        <div class="container">
+            <h2 class="section-title">Funcionalidades Incluídas</h2>
+            <div class="features-grid">
+                <div class="feature">
+                    <i class="fas fa-mobile-alt"></i>
+                    <h3>100% Responsivo</h3>
+                    <p>Seu site perfeito em celulares, tablets e computadores.</p>
+                </div>
+                
+                <div class="feature">
+                    <i class="fas fa-bolt"></i>
+                    <h3>Carregamento Rápido</h3>
+                    <p>Otimizado para velocidade e melhor posicionamento no Google.</p>
+                </div>
+                
+                <div class="feature">
+                    <i class="fas fa-shopping-cart"></i>
+                    <h3>Integração de Pagamentos</h3>
+                    <p>Pix, cartão de crédito e outras formas de pagamento.</p>
+                </div>
+                
+                <div class="feature">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Google Meu Negócio</h3>
+                    <p>Integração completa para aparecer nas buscas locais.</p>
+                </div>
+                
+                <div class="feature">
+                    <i class="fas fa-cogs"></i>
+                    <h3>Painel Administrativo</h3>
+                    <p>Atualize conteúdo, produtos e preços você mesmo.</p>
+                </div>
+                
+                <div class="feature">
+                    <i class="fas fa-headset"></i>
+                    <h3>Suporte 7 Dias</h3>
+                    <p>Suporte técnico e treinamento para usar seu site.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TEMPLATE PREVIEW -->
+    <section class="templates" id="templates">
+        <div class="container">
+            <h2 class="section-title">Modelos Prontos</h2>
+            <div class="template-preview">
+                <div class="template">
+                    <div class="template-img" style="background: linear-gradient(135deg, #f87171, #dc2626);">
+                        <i class="fas fa-utensils" style="font-size: 4rem; color: white;"></i>
+                    </div>
+                    <div class="template-info">
+                        <h3>Restaurante Elegante</h3>
+                        <p>Cardápio digital, galeria de fotos, reservas online.</p>
+                          <a href="cardapio.html" class="btn btn-primary">Ver modelo</a>
+                    </div>
+                </div>
+                
+                <div class="template">
+                    <div class="template-img" style="background: linear-gradient(135deg, #60a5fa, #2563eb);">
+                        <i class="fas fa-dumbbell" style="font-size: 4rem; color: white;"></i>
+                    </div>
+                    <div class="template-info">
+                        <h3>Academia Fitness</h3>
+                        <p>Planos de mensalidade, agendamento, blog de saúde.</p>
+                         <a href="agendamento.html" class="btn btn-primary">Ver modelo</a>
+                    </div>
+                </div>
+                
+                <div class="template">
+                    <div class="template-img" style="background: linear-gradient(135deg, #a78bfa, #7c3aed);">
+                        <i class="fas fa-store" style="font-size: 4rem; color: white;"></i>
+                    </div>
+                    <div class="template-info">
+                        <h3>Loja Moderna</h3>
+                        <p>Catálogo de produtos, carrinho de compras, entrega.</p>
+                        <a href="catalogo.html" class="btn btn-primary">Ver modelo</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT FORM -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">Solicite seu Orçamento</h2>
+            <div class="contact-form">
+                <form id="businessForm">
+                    <div class="form-group">
+                        <label for="name">Nome Completo</label>
+                        <input type="text" id="name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">E-mail</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">WhatsApp</label>
+                        <input type="tel" id="phone" placeholder="(11) 99999-9999" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="businessType">Tipo de Negócio</label>
+                        <select id="businessType" required>
+                            <option value="">Selecione...</option>
+                            <option value="restaurant">Restaurante/Café/Lanchonete</option>
+                            <option value="gym">Academia/Estúdio de Pilates</option>
+                            <option value="store">Loja de Roupas/Acessórios</option>
+                            <option value="salon">Salão de Beleza/Barbearia</option>
+                            <option value="other">Outro</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Conte um pouco sobre seu negócio</label>
+                        <textarea id="message" rows="4" placeholder="Ex: Tenho uma hamburgueria há 2 anos, quero vender online..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="cta-button" style="width: 100%; border: none; cursor: pointer;">
+                        Solicitar Orçamento Gratuito
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <div class="footer-logo">Local<span>Site</span></div>
+                    <p>Criamos sites profissionais para pequenos negócios com preços acessíveis e qualidade premium.</p>
+                </div>
+                
+                <div>
+                    <h3>Contato</h3>
+                    <p><i class="fas fa-phone"></i> (11) 99999-9999</p>
+                    <p><i class="fas fa-envelope"></i> contato@localsite.com.br</p>
+                    <p><i class="fas fa-clock"></i> Seg-Sex: 9h às 18h</p>
+                </div>
+                
+                <div>
+                    <h3>Links Rápidos</h3>
+                    <p><a href="#home" style="color: white;">Início</a></p>
+                    <p><a href="#business" style="color: white;">Negócios</a></p>
+                    <p><a href="#contact" style="color: white;">Contato</a></p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 LocalSite. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // MENU MOBILE
+        const mobileMenu = document.getElementById('mobileMenu');
+        const navLinks = document.querySelector('.nav-links');
+        
+        mobileMenu.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileMenu.innerHTML = navLinks.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // SELEÇÃO DE TIPO DE NEGÓCIO
+        const businessCards = document.querySelectorAll('.business-card');
+        const businessTypeSelect = document.getElementById('businessType');
+        
+        businessCards.forEach(card => {
+            card.addEventListener('click', () => {
+                const businessType = card.getAttribute('data-business');
+                
+                // Atualiza o select do formulário
+                businessTypeSelect.value = businessType;
+                
+                // Scroll suave para o formulário
+                document.getElementById('contact').scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // ENVIO DO FORMULÁRIO (SIMULAÇÃO)
+        const businessForm = document.getElementById('businessForm');
+        
+        businessForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Coleta os dados
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                businessType: document.getElementById('businessType').value,
+                message: document.getElementById('message').value
+            };
+            
+            // Simulação de envio
+            alert(`Obrigado, ${formData.name}! Seu orçamento foi solicitado.\n\nEm breve entraremos em contato no WhatsApp: ${formData.phone}\n\nTipo de negócio: ${formData.businessType}`);
+            
+            // Reset do formulário
+            businessForm.reset();
+        });
+        
+        // ANIMAÇÃO DE SCROLL SUAVE
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                    
+                    // Fecha menu mobile se aberto
+                    if(navLinks.classList.contains('active')) {
+                        navLinks.classList.remove('active');
+                        mobileMenu.innerHTML = '<i class="fas fa-bars"></i>';
+                    }
+                }
+            });
+        });
+        
+        // ANIMAÇÃO DOS CARDS AO ROLAR
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // Aplica animação aos elementos
+        document.querySelectorAll('.business-card, .feature, .template').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
